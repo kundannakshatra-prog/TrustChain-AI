@@ -161,7 +161,7 @@ def get_public_demo_scenario(db: Session = Depends(get_db)) -> dict[str, Any]:
                 "severity": c.severity,
                 "status": c.status,
                 "description": c.description,
-                "evidence_ids": [str(l.evidence_id) for l in c.evidence_links],
+                "evidence_ids": [str(link.evidence_id) for link in c.evidence_links],
             }
             for c in conflicts
         ],

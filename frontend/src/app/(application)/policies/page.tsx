@@ -82,21 +82,24 @@ export default function PoliciesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-[#F4F4F0]">
             Versioned Policy Governance
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Create schema-validated policy drafts and publish immutable versions referenced by every decision trace.
+          <p className="mt-1 text-sm text-slate-400">
+            Create schema-validated policy drafts and publish immutable versions referenced by every
+            decision trace.
           </p>
         </div>
-        <Button variant="teal" onClick={() => setShowCreate(!showCreate)}>
+        <Button variant="primary" onClick={() => setShowCreate(!showCreate)}>
           <Plus className="h-4 w-4" />
           New Policy Draft
         </Button>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">{error}</div>
+        <div className="rounded-lg border border-red-400/35 bg-red-500/10 p-3 text-xs text-red-200">
+          {error}
+        </div>
       )}
 
       {showCreate && (
@@ -107,19 +110,19 @@ export default function PoliciesPage() {
           <CardContent>
             <form onSubmit={handleCreateDraft} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-xs">
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Policy Key</label>
+                <label className="block font-medium text-slate-300 mb-1">Policy Key</label>
                 <Input value={policyKey} onChange={(e) => setPolicyKey(e.target.value)} required />
               </div>
               <div className="sm:col-span-2">
-                <label className="block font-medium text-slate-700 mb-1">Policy Name</label>
+                <label className="block font-medium text-slate-300 mb-1">Policy Name</label>
                 <Input value={name} onChange={(e) => setName(e.target.value)} required />
               </div>
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Min Monthly Income (INR)</label>
+                <label className="block font-medium text-slate-300 mb-1">Min Monthly Income (INR)</label>
                 <Input type="number" value={minIncome} onChange={(e) => setMinIncome(e.target.value)} required />
               </div>
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Max DTI Ratio (0.1 - 1.0)</label>
+                <label className="block font-medium text-slate-300 mb-1">Max DTI Ratio (0.1 - 1.0)</label>
                 <Input
                   type="number"
                   step="0.05"
@@ -129,7 +132,9 @@ export default function PoliciesPage() {
                 />
               </div>
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Income Conflict Tolerance (%)</label>
+                <label className="block font-medium text-slate-300 mb-1">
+                  Income Conflict Tolerance (%)
+                </label>
                 <Input type="number" value={incomeTol} onChange={(e) => setIncomeTol(e.target.value)} required />
               </div>
               <div className="sm:col-span-2 lg:col-span-3 flex justify-end gap-2">
@@ -152,11 +157,11 @@ export default function PoliciesPage() {
             <Card key={p.id}>
               <CardHeader className="flex flex-wrap flex-row items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <Scale className="h-4 w-4 text-teal-700" />
+                  <Scale className="h-4 w-4 text-violet-300" />
                   <div>
                     <CardTitle>
                       {p.name}{" "}
-                      <span className="font-mono text-xs text-slate-500">
+                      <span className="font-mono text-xs text-slate-400">
                         ({p.policy_key} v{p.version_number})
                       </span>
                     </CardTitle>
@@ -165,8 +170,8 @@ export default function PoliciesPage() {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  {p.is_default && <Badge variant="navy">DEFAULT</Badge>}
+                <div className="flex flex-wrap items-center gap-2">
+                  {p.is_default && <Badge variant="violet">DEFAULT</Badge>}
                   <Badge variant={statusBadgeVariant(p.status)}>
                     {p.status === "PUBLISHED" ? (
                       <>
@@ -179,7 +184,7 @@ export default function PoliciesPage() {
                   {p.status === "DRAFT" && (
                     <Button
                       size="sm"
-                      variant="teal"
+                      variant="primary"
                       onClick={() => handlePublish(p.id)}
                       disabled={busyId === p.id}
                     >
@@ -190,27 +195,27 @@ export default function PoliciesPage() {
                 </div>
               </CardHeader>
               <CardContent className="grid gap-3 sm:grid-cols-4 text-xs">
-                <div className="rounded bg-slate-50 p-3">
-                  <p className="text-slate-500">Min Monthly Income</p>
-                  <p className="mt-0.5 font-mono font-semibold text-slate-900">
+                <div className="rounded-lg border border-white/[0.07] bg-[#0A0C12] p-3">
+                  <p className="text-slate-400">Min Monthly Income</p>
+                  <p className="mt-0.5 font-mono font-semibold text-[#F4F4F0]">
                     ₹{String(thresholds.min_monthly_income ?? "—")}
                   </p>
                 </div>
-                <div className="rounded bg-slate-50 p-3">
-                  <p className="text-slate-500">Max DTI Ratio</p>
-                  <p className="mt-0.5 font-mono font-semibold text-slate-900">
+                <div className="rounded-lg border border-white/[0.07] bg-[#0A0C12] p-3">
+                  <p className="text-slate-400">Max DTI Ratio</p>
+                  <p className="mt-0.5 font-mono font-semibold text-[#F4F4F0]">
                     {String(thresholds.max_debt_to_income_ratio ?? "—")}
                   </p>
                 </div>
-                <div className="rounded bg-slate-50 p-3">
-                  <p className="text-slate-500">Income Conflict Tolerance</p>
-                  <p className="mt-0.5 font-mono font-semibold text-slate-900">
+                <div className="rounded-lg border border-white/[0.07] bg-[#0A0C12] p-3">
+                  <p className="text-slate-400">Income Conflict Tolerance</p>
+                  <p className="mt-0.5 font-mono font-semibold text-sky-300">
                     {String(thresholds.monthly_income_conflict_tolerance_pct ?? "—")}%
                   </p>
                 </div>
-                <div className="rounded bg-slate-50 p-3">
-                  <p className="text-slate-500">Published At</p>
-                  <p className="mt-0.5 font-mono text-slate-800">{formatDateTime(p.published_at)}</p>
+                <div className="rounded-lg border border-white/[0.07] bg-[#0A0C12] p-3">
+                  <p className="text-slate-400">Published At</p>
+                  <p className="mt-0.5 font-mono text-slate-300">{formatDateTime(p.published_at)}</p>
                 </div>
               </CardContent>
             </Card>

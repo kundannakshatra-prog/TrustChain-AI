@@ -1,21 +1,104 @@
 @import "tailwindcss";
 @import "@xyflow/react/dist/style.css";
 
+@theme inline {
+  --color-background: #06070b;
+  --color-foreground: #f4f4f0;
+  --color-popover: #111420;
+  --color-popover-foreground: #f4f4f0;
+  --color-muted: #171b27;
+  --color-muted-foreground: #94a3b8;
+  --color-border: rgba(255, 255, 255, 0.1);
+}
+
 :root {
-  --tc-navy: #0b1220;
-  --tc-slate: #1e293b;
-  --tc-teal: #0f766e;
-  --tc-amber: #d97706;
-  --tc-red: #dc2626;
+  --tc-bg: #06070b;
+  --tc-charcoal: #0c0e14;
+  --tc-surface: #12151f;
+  --tc-surface-elevated: #181c28;
+  --tc-border: rgba(255, 255, 255, 0.08);
+  --tc-border-strong: rgba(255, 255, 255, 0.16);
+  --tc-text: #f4f4f0;
+  --tc-text-secondary: #94a3b8;
+  --tc-violet: #8b5cf6;
+  --tc-cyan: #38bdf8;
+  --tc-green: #34d399;
+  --tc-amber: #f59e0b;
+  --tc-red: #f87171;
+}
+
+html {
+  background-color: var(--tc-bg);
+  color: var(--tc-text);
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--tc-bg);
+  color: var(--tc-text);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
 }
 
 code, pre, .font-mono {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle halftone / pixel dither grid texture */
+.tc-dither-bg {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.tc-dither-fine {
+  background-image: radial-gradient(rgba(139, 92, 246, 0.18) 1px, transparent 0);
+  background-size: 8px 8px;
+}
+
+/* Selective glass panel */
+.tc-glass {
+  background: rgba(15, 18, 27, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Restrained ambient gradient field */
+.tc-ambient-field {
+  background:
+    radial-gradient(60% 45% at 72% 24%, rgba(139, 92, 246, 0.14), transparent 70%),
+    radial-gradient(45% 40% at 22% 72%, rgba(56, 189, 248, 0.08), transparent 70%);
+}
+
+/* Dark React Flow overrides */
+.react-flow__controls {
+  background: #12151f !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+}
+.react-flow__controls-button {
+  background: #12151f !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  fill: #e2e8f0 !important;
+}
+.react-flow__controls-button:hover {
+  background: #1e2333 !important;
+}
+.react-flow__minimap {
+  background: #0c0e14 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

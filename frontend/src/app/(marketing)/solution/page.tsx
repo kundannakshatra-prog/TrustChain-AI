@@ -1,68 +1,125 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { CheckCircle2, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { DitherButton } from "@/components/dither-kit";
+import { FadeIn, HoverLift } from "@/components/motion/MotionPrimitives";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
+const FLOW_STEPS = [
+  {
+    num: "01",
+    title: "Document Ingestion",
+    owner: "Deterministic Python",
+    desc: "Validates PDF/CSV/JSON signatures, sanitizes filenames, computes SHA-256 digests, and stores files safely.",
+  },
+  {
+    num: "02",
+    title: "Evidence Extraction",
+    owner: "Gemini AI + Schema",
+    desc: "Extracts structured claims from untrusted document text with page numbers and verbatim snippets.",
+  },
+  {
+    num: "03",
+    title: "Provenance Tracking",
+    owner: "Provenance Engine",
+    desc: "Links each claim to document hash, extractor version, transformation history, and verification state.",
+  },
+  {
+    num: "04",
+    title: "Conflict Detection",
+    owner: "Decimal Comparator",
+    desc: "Detects cross-source discrepancies (income, identity, employment, stale dates) without auto-picking truth.",
+  },
+  {
+    num: "05",
+    title: "Missing Information",
+    owner: "Completeness Engine",
+    desc: "Evaluates required evidence rules and separates missing vs. incomplete vs. contradictory evidence.",
+  },
+  {
+    num: "06",
+    title: "Policy Evaluation",
+    owner: "Immutable Policy vN",
+    desc: "Executes versioned deterministic rules to produce explicit workflow states and reason codes.",
+  },
+  {
+    num: "07",
+    title: "Decision Trace",
+    owner: "Trace + Audit Chain",
+    desc: "Persists machine-readable JSON trace + SHA-256 hash-linked audit event sequence.",
+  },
+  {
+    num: "08",
+    title: "Outcome Feedback",
+    owner: "Calibration Engine",
+    desc: "Appends observed outcomes, attributes errors across 7 categories, and gates calibration by sample size.",
+  },
+];
+
 export default function SolutionPage() {
-  const pillars = [
-    {
-      title: "Strict Fact Classification",
-      desc: "Separates raw extracted claims, human-verified facts, manual entries, assumptions, policy checks, and human judgments.",
-    },
-    {
-      title: "Zero Auto-Resolution of Conflicts",
-      desc: "When sources disagree beyond field tolerances, TrustChain AI records every involved evidence ID and routes the case for human review with recorded rationale.",
-    },
-    {
-      title: "Immutable Published Policies",
-      desc: "Every decision run binds to a specific published policy version UUID and SHA-256 content hash, guaranteeing deterministic reproducibility.",
-    },
-    {
-      title: "Honest Multi-Dimensional Uncertainty",
-      desc: "Reports extraction confidence, evidence completeness, source reliability, conflict severity, and sample-size-gated calibration independently.",
-    },
-  ];
-
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 space-y-10">
-      <div className="space-y-3">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700">
-          Solution Overview
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-          Self-Auditing Decision Architecture
-        </h1>
-        <p className="text-base text-slate-600 leading-relaxed">
-          TrustChain AI pairs Google Gemini structured extraction with deterministic Python engines
-          so every decision is backed by verifiable provenance, explicit conflict handling, and an
-          inspectable decision trace.
-        </p>
-      </div>
+    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
+      <FadeIn>
+        <div className="space-y-3 max-w-3xl">
+          <Badge variant="violet">THE TRUSTCHAIN SOLUTION</Badge>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F0]">
+            From Untrusted Documents to Verifiable Decisions
+          </h1>
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+            Every stage has a strict boundary: AI handles extraction and structured interpretation,
+            while deterministic Python services own calculations, conflict handling, policy
+            evaluation, and cryptographic integrity checks.
+          </p>
+        </div>
+      </FadeIn>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        {pillars.map((p) => (
-          <Card key={p.title} className="border-teal-200/70">
-            <CardContent className="p-6 space-y-2">
-              <CheckCircle2 className="h-5 w-5 text-teal-700" />
-              <h2 className="text-base font-semibold text-slate-900">{p.title}</h2>
-              <p className="text-xs leading-relaxed text-slate-600">{p.desc}</p>
-            </CardContent>
-          </Card>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {FLOW_STEPS.map((step, idx) => (
+          <FadeIn key={step.num} delay={idx * 0.05}>
+            <HoverLift className="h-full">
+              <Card className="h-full hover:border-violet-400/40 transition-colors">
+                <CardContent className="p-5 flex flex-col justify-between h-full space-y-3">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-semibold text-violet-300">
+                        {step.num}
+                      </span>
+                      <Badge variant={step.num === "02" ? "cyan" : "slate"}>{step.owner}</Badge>
+                    </div>
+                    <h2 className="font-display text-base font-semibold text-[#F4F4F0]">
+                      {step.title}
+                    </h2>
+                    <p className="text-xs leading-relaxed text-slate-400">{step.desc}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-emerald-300">
+                    <CheckCircle2 className="h-3 w-3" />
+                    Auditable & Logged
+                  </div>
+                </CardContent>
+              </Card>
+            </HoverLift>
+          </FadeIn>
         ))}
       </div>
 
-      <div className="rounded-xl bg-[#0B1220] p-6 text-white flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <ShieldCheck className="h-6 w-6 text-teal-400" />
-          <p className="text-sm text-slate-200">
-            Inspect the live synthetic case with real conflict detection and hash-chain verification.
-          </p>
-        </div>
-        <Link href="/demo">
-          <Button variant="teal">Try Live Demo →</Button>
-        </Link>
-      </div>
+      <Card className="border-violet-400/30">
+        <CardContent className="p-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <ShieldCheck className="h-6 w-6 text-violet-300 shrink-0" />
+            <p className="text-sm text-slate-200">
+              See all eight stages running live against real backend services in the demonstration.
+            </p>
+          </div>
+          <Link href="/demo">
+            <DitherButton color="purple" variant="gradient" className="h-10 rounded-lg px-5 text-xs font-semibold text-white">
+              Launch Live Demo <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
+            </DitherButton>
+          </Link>
+        </CardContent>
+      </Card>
     </div>
   );
 }

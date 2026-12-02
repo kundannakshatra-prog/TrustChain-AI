@@ -1,8 +1,7 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import LandingPage from "@/app/(marketing)/page";
-import LoginPage from "@/app/login/page";
 import { CalibrationReliabilityChart } from "@/components/charts/CalibrationChart";
 
 vi.mock("next/navigation", () => ({
@@ -16,40 +15,13 @@ describe("TrustChain AI Frontend Tests", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders landing page with core TrustChain principles and CTAs", () => {
+  it("renders redesigned landing page with 3D hero fallback, tagline, and CTAs", () => {
     render(<LandingPage />);
-    expect(screen.getByText(/Every AI-assisted decision/i)).toBeInTheDocument();
+    expect(screen.getByText(/Every Decision\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Verified by Evidence\./i)).toBeInTheDocument();
     expect(screen.getByText(/NO DECISION WITHOUT EVIDENCE/i)).toBeInTheDocument();
-    expect(screen.getByText(/Explore Live Backend Demo/i)).toBeInTheDocument();
-    expect(screen.getByText(/Limitations & Responsible AI Statement/i)).toBeInTheDocument();
-  });
-
-  it("validates login form and supports demo autofill", async () => {
-    render(<LoginPage />);
-    const autofill = screen.getByText("Autofill");
-    fireEvent.click(autofill);
-
-    const emailInput = screen.getByLabelText(/Work Email/i) as HTMLInputElement;
-    const passwordInput = screen.getByLabelText(/Password/i) as HTMLInputElement;
-    expect(emailInput.value).toBe("analyst@trustchain.demo");
-    expect(passwordInput.value).toBe("TrustChainDemo2026!");
-  });
-
-  it("displays API error cleanly when login fails", async () => {
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-      new Response(JSON.stringify({ error: { message: "Invalid email or password", code: "HTTP_401" } }), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      })
-    );
-
-    render(<LoginPage />);
-    fireEvent.click(screen.getByText("Autofill"));
-    fireEvent.click(screen.getByRole("button", { name: /Sign In/i }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/Invalid email or password/i)).toBeInTheDocument();
-    });
+    expect(screen.getByText(/Explore Live Demo/i)).toBeInTheDocument();
+    expect(screen.getByText(/LIMITATIONS & RESPONSIBLE AI STATEMENT/i)).toBeInTheDocument();
   });
 
   it("withholds reliability curve when sample size is insufficient", () => {

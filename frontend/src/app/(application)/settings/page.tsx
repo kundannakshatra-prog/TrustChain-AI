@@ -21,8 +21,10 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Workspace Settings</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-[#F4F4F0]">
+          Workspace Settings
+        </h1>
+        <p className="mt-1 text-sm text-slate-400">
           Organization isolation, AI provider status, and security posture.
         </p>
       </div>
@@ -33,21 +35,21 @@ export default function SettingsPage() {
             <CardTitle>Organization & Identity</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
-            <div className="flex justify-between border-b border-slate-100 pb-2">
-              <span className="text-slate-500">Organization</span>
-              <span className="font-semibold text-slate-900">{user?.organization_name || "—"}</span>
+            <div className="flex justify-between border-b border-white/[0.07] pb-2">
+              <span className="text-slate-400">Organization</span>
+              <span className="font-semibold text-[#F4F4F0]">{user?.organization_name || "—"}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-100 pb-2">
-              <span className="text-slate-500">Organization ID</span>
-              <span className="font-mono text-slate-700">{user?.organization_id || "—"}</span>
+            <div className="flex justify-between border-b border-white/[0.07] pb-2">
+              <span className="text-slate-400">Organization ID</span>
+              <span className="font-mono text-slate-300">{user?.organization_id || "—"}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-100 pb-2">
-              <span className="text-slate-500">Signed-in User</span>
-              <span className="font-medium text-slate-900">{user?.email || "—"}</span>
+            <div className="flex justify-between border-b border-white/[0.07] pb-2">
+              <span className="text-slate-400">Signed-in User</span>
+              <span className="font-medium text-[#F4F4F0]">{user?.email || "—"}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Role</span>
-              <Badge variant="navy">{user?.role || "—"}</Badge>
+              <span className="text-slate-400">Role</span>
+              <Badge variant="violet">{user?.role || "—"}</Badge>
             </div>
           </CardContent>
         </Card>
@@ -55,28 +57,30 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-teal-700" />
+              <ShieldCheck className="h-4 w-4 text-violet-300" />
               AI Provider & Security Controls
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
-            <div className="flex justify-between border-b border-slate-100 pb-2">
-              <span className="text-slate-500">Gemini API Key Configured</span>
+            <div className="flex justify-between border-b border-white/[0.07] pb-2">
+              <span className="text-slate-400">Gemini API Key Configured</span>
               <Badge variant={overview?.system_status.gemini_configured ? "teal" : "amber"}>
                 {overview?.system_status.gemini_configured ? "CONFIGURED" : "FALLBACK MODE"}
               </Badge>
             </div>
-            <div className="flex justify-between border-b border-slate-100 pb-2">
-              <span className="text-slate-500">Configured Gemini Model</span>
-              <span className="font-mono text-slate-800">{overview?.system_status.gemini_model || "—"}</span>
+            <div className="flex justify-between border-b border-white/[0.07] pb-2">
+              <span className="text-slate-400">Configured Gemini Model</span>
+              <span className="font-mono text-sky-300">{overview?.system_status.gemini_model || "—"}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-100 pb-2">
-              <span className="text-slate-500">Provider Mode</span>
-              <span className="font-mono text-slate-800">{overview?.system_status.ai_provider_mode || "—"}</span>
+            <div className="flex justify-between border-b border-white/[0.07] pb-2">
+              <span className="text-slate-400">Provider Mode</span>
+              <span className="font-mono text-slate-300">
+                {overview?.system_status.ai_provider_mode || "—"}
+              </span>
             </div>
-            <p className="rounded bg-slate-50 p-3 text-slate-600">
-              API keys are strictly server-side via environment variables (`GEMINI_API_KEY`) and are never
-              exposed to browser bundles. Uploaded document text is treated as untrusted data.
+            <p className="rounded-lg border border-white/[0.07] bg-[#0A0C12] p-3 text-slate-400">
+              API keys are strictly server-side via environment variables (`GEMINI_API_KEY`) and are
+              never exposed to browser bundles. Uploaded document text is treated as untrusted data.
             </p>
           </CardContent>
         </Card>

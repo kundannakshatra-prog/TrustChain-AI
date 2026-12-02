@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -15,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TrustChain AI — Self-Auditing AI Decision Engine",
+  title: "TrustChain AI — Every Decision. Verified by Evidence.",
   description:
-    "Enterprise AI decision auditing platform with grounded evidence extraction, deterministic policy evaluation, conflict detection, verifiable decision traces, and hash-linked audit trails.",
+    "Self-Auditing AI Decision Engine with grounded evidence extraction, deterministic policy evaluation, conflict detection, verifiable decision traces, and outcome calibration.",
 };
 
 export default function RootLayout({
@@ -26,8 +32,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">{children}</body>
+    <html
+      lang="en"
+      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#06070B] text-[#F4F4F0] antialiased selection:bg-violet-500/30 selection:text-white">
+        {children}
+      </body>
     </html>
   );
 }

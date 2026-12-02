@@ -34,15 +34,17 @@ export default function EvidenceExplorerPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Evidence Explorer</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-[#F4F4F0]">
+            Evidence Explorer
+          </h1>
+          <p className="mt-1 text-sm text-slate-400">
             Inspect extracted claims, verified facts, source pages, and confidence indicators.
           </p>
         </div>
         <select
           value={selectedCaseId}
           onChange={(e) => setSelectedCaseId(e.target.value)}
-          className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800"
+          className="h-9 rounded-lg border border-white/12 bg-[#0A0C12] px-3 text-sm text-[#F4F4F0]"
         >
           {cases.map((c) => (
             <option key={c.id} value={c.id}>
@@ -55,13 +57,13 @@ export default function EvidenceExplorerPage() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2">
-            <FileSearch className="h-4 w-4 text-teal-700" />
+            <FileSearch className="h-4 w-4 text-sky-300" />
             Evidence Ledger ({evidence.length} records)
           </CardTitle>
           {selectedCaseId && (
             <Link
               href={`/cases/${selectedCaseId}`}
-              className="text-xs font-medium text-teal-700 hover:underline"
+              className="font-mono text-xs text-sky-300 hover:underline"
             >
               Open full case workspace →
             </Link>
@@ -69,7 +71,7 @@ export default function EvidenceExplorerPage() {
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-slate-50 uppercase tracking-wider text-slate-500">
+            <thead className="border-b border-white/[0.08] bg-white/[0.03] font-mono uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="px-4 py-3">Field</th>
                 <th className="px-4 py-3">Value</th>
@@ -79,23 +81,23 @@ export default function EvidenceExplorerPage() {
                 <th className="px-4 py-3">Verification</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/[0.06]">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-8 text-center text-slate-400">
                     Loading evidence…
                   </td>
                 </tr>
               ) : evidence.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-8 text-center text-slate-400">
                     No evidence records found for this case.
                   </td>
                 </tr>
               ) : (
                 evidence.map((ev) => (
-                  <tr key={ev.id} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 font-mono font-semibold text-slate-900">
+                  <tr key={ev.id} className="hover:bg-white/[0.03]">
+                    <td className="px-4 py-3 font-mono font-semibold text-[#F4F4F0]">
                       {ev.field_name}
                       {ev.is_manual && (
                         <Badge variant="amber" className="ml-2">
@@ -103,16 +105,18 @@ export default function EvidenceExplorerPage() {
                         </Badge>
                       )}
                     </td>
-                    <td className="px-4 py-3 font-mono text-slate-900">
-                      {ev.currency ? formatCurrency(ev.value_numeric || ev.value_raw, ev.currency) : ev.value_raw}
+                    <td className="px-4 py-3 font-mono text-sky-200">
+                      {ev.currency
+                        ? formatCurrency(ev.value_numeric || ev.value_raw, ev.currency)
+                        : ev.value_raw}
                     </td>
                     <td className="px-4 py-3">
                       <Badge variant="slate">{ev.evidence_class}</Badge>
                     </td>
-                    <td className="px-4 py-3 font-mono text-slate-600">
+                    <td className="px-4 py-3 font-mono text-slate-400">
                       {ev.source_page ? `p.${ev.source_page}` : "—"}
                     </td>
-                    <td className="px-4 py-3 font-mono text-slate-800">
+                    <td className="px-4 py-3 font-mono text-slate-200">
                       {Math.round(ev.extraction_confidence * 100)}%
                     </td>
                     <td className="px-4 py-3">

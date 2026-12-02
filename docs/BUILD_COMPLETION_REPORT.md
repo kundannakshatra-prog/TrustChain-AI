@@ -82,8 +82,7 @@ All 33+ endpoints under `/api/v1` are implemented and tested (see `docs/API_SPEC
 1. **Docker / Live PostgreSQL**: Docker Desktop was not running locally, so end-to-end runtime verification used the SQLite local dev fallback (`trustchain_dev.db`). Run `docker compose up -d --build` once Docker Desktop is active to verify against live PostgreSQL 16.
 2. **Live Gemini API Call**: Requires setting `GEMINI_API_KEY` in `.env` and running `RUN_REAL_GEMINI_TESTS=1 .venv/bin/pytest tests/unit/test_ai_provider.py -v`.
 3. **Visual Browser Inspection**: Chrome DevTools remote debugging was not active on this host (`DevToolsActivePort` ENOENT), so automated browser UI screenshots were not captured; live HTTP 200 verification and Vitest component tests were executed instead.
-4. **Next.js Advisory**: `npm install` noted an upstream advisory for `next@15.3.2` (CVE-2025-66478); upgrading to the latest patched Next.js 15.x release is recommended before any internet-facing deployment.
-5. **Port 8000 Locally**: Port 8000 was already occupied on this host during verification, so live smoke checks ran on port `8001`.
+4. **Port 8000 Locally**: Port 8000 was already occupied on this host during verification, so live smoke checks ran on port `8001`.
 
 ## 11. Exact Startup Commands
 
