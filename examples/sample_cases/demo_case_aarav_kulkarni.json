@@ -1,0 +1,18 @@
+{
+  "reference_code": "TC-DEMO-2026-001",
+  "applicant_name": "Aarav Kulkarni",
+  "loan_purpose": "Home Renovation (Synthetic Demo)",
+  "requested_amount": 500000,
+  "currency": "INR",
+  "synthetic_ground_truth": {
+    "declared_monthly_income": 80000,
+    "bank_average_monthly_income": 52000,
+    "employer_monthly_income": 76000,
+    "employment_verification_status": "INCOMPLETE",
+    "expected_decision_state": "REVIEW_REQUIRED",
+    "expected_reason_codes": [
+      "MATERIAL_INCOME_CONFLICT",
+      "INCOMPLETE_EMPLOYMENT_VERIFICATION"
+    ]
+  }
+}

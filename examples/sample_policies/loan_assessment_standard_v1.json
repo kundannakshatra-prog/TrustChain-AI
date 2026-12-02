@@ -1,0 +1,15 @@
+{
+  "policy_key": "loan-assessment-standard",
+  "name": "Standard Loan Assessment Audit Policy",
+  "schema_version": "1.0",
+  "domain": "loan_application_assessment",
+  "disclaimer": "Illustrative engineering workflow policy for decision auditing; not production credit scoring or regulatory compliance advice.",
+  "thresholds": {
+    "min_monthly_income": 30000.0,
+    "max_debt_to_income_ratio": 0.5,
+    "max_loan_to_annual_income_ratio": 4.0,
+    "monthly_income_conflict_tolerance_pct": 10.0,
+    "stale_evidence_days": 90,
+    "missing_employment_action": "REVIEW_REQUIRED"
+  }
+}
